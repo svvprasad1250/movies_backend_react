@@ -8,7 +8,7 @@ import AddMoviemodal from '../modals/addMoviemodal';
 import { useMovie } from '../../context/movieContext/movieContext';
 
 function Movies() {
-    const {moviesData,delmovie} = useMovie();
+    const {moviesData,delmovie,isDark} = useMovie();
     const [searchInput,setSearchInput] = useState("");
     const [isdelmv,setIsdelmv] = useState(false);
     const [iscreatemvOpen,setIscreatemvOpen] = useState(false);
@@ -38,15 +38,15 @@ function Movies() {
             </div>
             <div className='w-[50%] mx-auto my-5 flex flex-col items-center justify-center p-5'>
                     <div className='my-5'>
-                        <p className='text-2xl font-bold'> Top Movies </p>
+                        <p className={`text-2xl font-semibold ${isDark ? "text-white":"text-black"}`}> Top Movies </p>
                     </div>
-                    <div className='flex border p-1 w-70 rounded-lg'>
+                    <div className={`flex border p-1 w-70 rounded-lg ${isDark ? 'border-slate-100':"border-black"}`}>
                         <div className=''>
-                            <Icons iconName={"search"} />
+                            <Icons iconName={"search"} color={isDark ? "white" : "black"} />
                         </div>
                         <div className='w-full'>
                             <input type="text"
-                            className='outline-0 w-full'
+                            className={`outline-0 w-full ${isDark ? 'text-white':"text-black"}`}
                             placeholder='Search Movie'
                             value={searchInput}
                             onChange={(e)=>setSearchInput(e.target.value)}
@@ -102,7 +102,7 @@ function Movies() {
 
                                 ) : (
                                 searchInput && (
-                                    <p className='text-gray-500 text-center my-5'>
+                                    <p className={`text-lg font-semibold text-center my-4 ${isDark ? "text-white":"text-black"}`}>
                                         No movies found
                                     </p>
                                 )

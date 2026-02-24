@@ -5,8 +5,26 @@ import { useAuth } from '../authContext/authContext';
 
 function MovieProvider({children}) {
     const [moviesData,setMoviesData] = useState([])
-    const {currentUser} = useAuth();
+    const [isDark,setIsDark] = useState(false);
+    const {currentUser,setCurrentUser} = useAuth();
+
+    useEffect(() => {
+        const darkm=()=>{
+            if (currentUser) {
+                setIsDark(currentUser.darkMode);
+            }
+        }
+        darkm()
+    }, [currentUser]);
     
+    useEffect(() => {
+        if (isDark) {
+            document.documentElement.classList.add("dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+        }
+    }, [isDark]);
+
     useEffect(()=>{
         if(!currentUser) return
         const fetchdata = async()=>{
@@ -19,6 +37,8 @@ function MovieProvider({children}) {
         }
         fetchdata()
     },[currentUser])
+    
+
     console.log(moviesData)
     const getMovieByid =async(id)=>{
         try{
@@ -44,6 +64,22 @@ function MovieProvider({children}) {
             console.log(err)
         }
     }
+    const darkMode = async() => {
+        const updatedmode = !isDark
+        try{
+            await api.put(`/api/users/${currentUser.userId}`,{
+                darkMode:updatedmode
+            });
+            setIsDark(updatedmode)
+            const updatedUser ={
+                ...currentUser,darkMode:updatedmode
+            }
+            setCurrentUser(updatedUser)
+            localStorage.setItem("user",JSON.stringify(updatedUser))
+        }catch(err){
+            console.log(err)
+        }
+    };
 
     const updateMovie=async(id,upmovie)=>{
         try{
@@ -63,7 +99,9 @@ function MovieProvider({children}) {
                 updateMovie,
                 addMovie,
                 delmovie,
-                moviesData
+                moviesData,
+                darkMode,
+                isDark
             }
         }
         >

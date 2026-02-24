@@ -6,7 +6,7 @@ import { useMovie } from "../../context/movieContext/movieContext";
 
 function MovieDetail() {
     const [movie, setMovie] = useState({});
-    const {getMovieByid} = useMovie()
+    const {getMovieByid,isDark} = useMovie()
     const {id} = useParams();
     const navigate = useNavigate()
     useEffect(()=>{
@@ -28,13 +28,13 @@ function MovieDetail() {
                     <p className='text-xl'> Back </p>
                 </div>
             </div>
-            <p className="my-4 text-2xl font-bold">{movie.title}</p>
+            <p className={`text-2xl my-4 font-bold ${isDark ? "text-white":"text-black"}`}>{movie.title}</p>
             <div>
                 <img src={avengers} alt="" className="w-70" />
             </div>
             <div className="my-4 w-65 p-2 flex items-center justify-between">
-                <p className="text-lg font-semibold"> {movie.year} </p>
-                <p className="text-lg font-semibold"> {movie.genre} </p>
+                <p className={`text-lg font-semibold ${isDark ? "text-white":"text-black"}`}> {movie.year} </p>
+                <p className={`text-lg font-semibold ${isDark ? "text-white":"text-black"}`}> {movie.genre} </p>
             </div>
         </div>
     );

@@ -54,6 +54,7 @@ function AuthProvider({children}){
             logoutUser,
             currentUser,
             signupUser,
+            setCurrentUser
             }}
             >
             {children}
